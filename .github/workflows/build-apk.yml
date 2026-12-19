@@ -17,7 +17,19 @@ jobs:
           if [ -f index.html ]; then mv index.html www/index.html; fi
           if [ -f icon-only.png ]; then mv icon-only.png assets/icon-only.png; fi
           if [ -f icon-foreground.png ]; then mv icon-foreground.png assets/icon-foreground.png; fi
-          ls -R www assets
+
+      - name: Create icon background
+        run: |
+          python3 - <<'PYEOF'
+          import zlib, struct
+          w = h = 1024
+          raw = (b'\x00' + bytes([0x10, 0x30, 0x2e]) * w) * h
+          def ch(t, d):
+              return struct.pack('>I', len(d)) + t + d + struct.pack('>I', zlib.crc32(t + d) & 0xffffffff)
+          png = b'\x89PNG\r\n\x1a\n' + ch(b'IHDR', struct.pack('>IIBBBBB', w, h, 8, 2, 0, 0, 0)) + ch(b'IDAT', zlib.compress(raw)) + ch(b'IEND', b'')
+          open('assets/icon-background.png', 'wb').write(png)
+          PYEOF
+          ls -la assets
 
       - uses: actions/setup-node@v4
         with:
@@ -35,7 +47,7 @@ jobs:
         run: npx cap add android
 
       - name: Generate app icons
-        run: npx @capacitor/assets generate --android --iconBackgroundColor '#10302e' --iconBackgroundColorDark '#10302e'
+        run: npx @capacitor/assets generate --android
 
       - name: Sync web app into Android project
         run: npx cap sync android
