@@ -171,6 +171,7 @@ function vCfg(){
  <div class="card"><b>${t('bk')}</b><p class="mut">${t('bkN')}</p><textarea id="bk" readonly>${esc(bk)}</textarea><button class="s" style="margin-top:8px" onclick="cp('bk')">${t('copy')}</button>
  <p><b>${t('rs')}</b></p><p class="mut">${t('rsN')}</p><textarea id="rs"></textarea><button class="s" style="margin-top:8px" onclick="rst()">${t('rs')}</button></div>
  <h2>${t('hist')}</h2><div class="card">${db.log.slice(0,50).map(x=>`<div class="row"><div><b>${x.a}</b> ${x.ty}<br><span class="mut">${x.t}</span></div></div>`).join('')||`<span class="mut">${t('empty')}</span>`}</div>`}
+function tg(){sl(lang=='ur'?'en':'ur')}
 function sl(l){lang=l;db.s.lang=l;save();render()}
 function rst(){try{const o=JSON.parse($('#rs').value);['inc','exp','chl','top','pay'].forEach(k=>{if(!Array.isArray(o[k]))throw 0});const pin=db.s.pin;db=Object.assign(def(),o);db.s=Object.assign(def().s,o.s,{pin});lg('restore','backup',{});save();msg=t('ok')}catch(e){msg=t('bad')}render()}
 async function hs(p){try{const b=await crypto.subtle.digest('SHA-256',new TextEncoder().encode('ycpm'+p));return[...new Uint8Array(b)].map(x=>x.toString(16).padStart(2,'0')).join('')}catch(e){return 'x'+p}}
@@ -180,8 +181,8 @@ async function go(){const p=$('#pin').value;if(!/^\d{4,8}$/.test(p)){msg=t('shor
 function render(){
  document.documentElement.dir=lang=='ur'?'rtl':'ltr';document.documentElement.lang=lang;
  const m=msg;msg='';
- if(!unlocked){$('#app').innerHTML=`<div class="lock"><h1>${t('app')}</h1><p>${db.s.pin?t('en'):t('mk')}</p><input id="pin" type="password" inputmode="numeric" maxlength="8" autocomplete="off"><button class="b" onclick="go()">${db.s.pin?t('unl'):t('mkb')}</button><p class="err">${m}</p><button class="s" onclick="sl(lang=='ur'?'en':'ur')">${lang=='ur'?'English':'اردو'}</button></div>`;return}
+ if(!unlocked){$('#app').innerHTML=`<div class="lock"><h1>${t('app')}</h1><p>${db.s.pin?t('en'):t('mk')}</p><input id="pin" type="password" inputmode="numeric" maxlength="8" autocomplete="off"><button class="b" onclick="go()">${db.s.pin?t('unl'):t('mkb')}</button><p class="err">${m}</p><button class="s" onclick="tg()">${lang=='ur'?'English':'اردو'}</button></div>`;return}
  const v={dash:vDash,inc:()=>vEnt('inc'),exp:()=>vEnt('exp'),chl:()=>vEnt('chl'),wal:vWal,set:vSet,rep:vRep,cfg:vCfg}[tab]();
- $('#app').innerHTML=`<header><h1>${t('app')}</h1><button class="s" onclick="sl(lang=='ur'?'en':'ur')">${lang=='ur'?'English':'اردو'}</button></header><main>${m?`<div class="toast">${m}</div>`:''}${v}</main><nav>${['dash','inc','exp','chl','wal','set','rep','cfg'].map(k=>`<button class="${tab==k?'on':''}" onclick="tab='${k}';edit=null;cf='';render();window.scrollTo(0,0)">${t(k)}</button>`).join('')}</nav>`}
+ $('#app').innerHTML=`<header><h1>${t('app')}</h1><button class="s" onclick="tg()">${lang=='ur'?'English':'اردو'}</button></header><main>${m?`<div class="toast">${m}</div>`:''}${v}</main><nav>${['dash','inc','exp','chl','wal','set','rep','cfg'].map(k=>`<button class="${tab==k?'on':''}" onclick="tab='${k}';edit=null;cf='';render();window.scrollTo(0,0)">${t(k)}</button>`).join('')}</nav>`}
 render();
 </script></body></html>
