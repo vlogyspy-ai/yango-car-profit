@@ -1,0 +1,187 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><title>Yango Car Profit Manager</title>
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;700&family=Noto+Naskh+Arabic:wght@400;700&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#eef2f1;--card:#fff;--ink:#10302e;--mut:#5b706e;--line:#d5dfdd;--ac:#d9381e;--pos:#12775a;--neg:#c62828;--hd:#10302e;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#0d1b1a;--card:#152826;--ink:#e6efed;--mut:#94aaa7;--line:#28403d;--ac:#ff6a4d;--pos:#4fd1a5;--neg:#ff7a7a;--hd:#091413}}
+:root[data-theme="dark"]{--bg:#0d1b1a;--card:#152826;--ink:#e6efed;--mut:#94aaa7;--line:#28403d;--ac:#ff6a4d;--pos:#4fd1a5;--neg:#ff7a7a;--hd:#091413}
+html{scroll-padding-top:env(safe-area-inset-top,0px)}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.45 "DM Sans","Noto Naskh Arabic",system-ui,sans-serif;padding-bottom:84px}
+[dir=rtl] body{font-family:"Noto Naskh Arabic","DM Sans",system-ui,sans-serif}
+header{background:var(--hd);color:#fff;padding:12px 16px;display:flex;justify-content:space-between;align-items:center;gap:8px}
+header h1{font-size:17px;margin:0}
+main{max-width:720px;margin:0 auto;padding:14px}
+h2{font-size:18px;margin:18px 0 8px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:14px;margin-bottom:12px}
+.hero{background:var(--hd);color:#fff;border-radius:14px;padding:18px;margin-bottom:12px}
+.hero .big{font-size:38px;font-weight:700;line-height:1.1;margin:4px 0 12px}
+.bar{display:flex;height:10px;border-radius:5px;overflow:hidden;background:#ffffff33}
+.bar i{display:block;background:#f2b705}.bar i+i{background:#5fd3b0}
+.split{display:flex;justify-content:space-between;font-size:14px;margin-top:8px;gap:8px}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.kpi{background:var(--card);border:1px solid var(--line);border-radius:6px;padding:12px}
+.kpi small,.mut{color:var(--mut);font-size:13px}.kpi b{display:block;font-size:19px;margin-top:2px}
+.pos{color:var(--pos)}.neg{color:var(--neg)}
+label{display:block;font-size:14px;color:var(--mut);margin-bottom:10px}
+input,select,textarea{display:block;width:100%;margin-top:4px;padding:13px;font:inherit;font-size:17px;color:var(--ink);background:var(--bg);border:1px solid var(--line);border-radius:8px}
+textarea{font-size:13px;min-height:110px}
+button{font:inherit;cursor:pointer}
+.b{width:100%;padding:15px;font-size:18px;font-weight:700;background:var(--ac);color:#fff;border:0;border-radius:10px;margin-top:6px}
+.s{padding:8px 12px;border:1px solid var(--line);background:var(--card);color:var(--ink);border-radius:8px;font-size:14px}
+.s.d{color:var(--neg)}
+.row{display:flex;justify-content:space-between;gap:8px;padding:10px 0;border-top:1px solid var(--line);font-size:14px}
+.row:first-of-type{border-top:0}.ac{display:flex;gap:6px;align-items:flex-start}
+table{width:100%;border-collapse:collapse;font-size:14px}td,th{padding:7px 4px;border-top:1px solid var(--line);text-align:start}td:last-child,th:last-child{text-align:end}
+.t td{font-weight:700}
+.sc{overflow-x:auto}
+.pre{display:flex;gap:6px;flex-wrap:wrap;margin-bottom:10px}
+nav{position:fixed;left:0;right:0;bottom:0;background:var(--card);border-top:1px solid var(--line);display:flex;overflow-x:auto;padding-bottom:env(safe-area-inset-bottom,0px)}
+nav button{flex:1 0 auto;padding:13px 14px;background:none;border:0;color:var(--mut);font-size:14px;border-top:3px solid transparent}
+nav button.on{color:var(--ink);font-weight:700;border-top-color:var(--ac)}
+.toast{background:var(--pos);color:#fff;padding:10px 14px;border-radius:8px;margin-bottom:10px;font-size:14px}
+.lock{max-width:360px;margin:12vh auto;padding:20px;text-align:center}
+.lock input{text-align:center;letter-spacing:8px;font-size:26px}
+.err{color:var(--neg)}
+</style></head><body><div id="app"></div>
+<script>
+const D={
+app:['Yango Car Profit Manager','یانگو کار پرافٹ مینیجر'],dash:['Home','ہوم'],inc:['Income','آمدنی'],exp:['Expenses','اخراجات'],chl:['Challans','چالان'],wal:['Wallet','والٹ'],set:['Settle','حساب'],rep:['Reports','رپورٹس'],cfg:['Settings','سیٹنگز'],
+date:['Date','تاریخ'],earn:['Total Yango earnings','یانگو کی کل کمائی'],cash:['Cash rides','کیش رائیڈز'],onl:['Online / wallet rides','آن لائن / والٹ رائیڈز'],comm:['Yango commission','یانگو کمیشن'],bonus:['Bonuses & incentives','بونس اور انسینٹو'],oth:['Other income','دیگر آمدنی'],
+cat:['Category','قسم'],amt:['Amount (PKR)','رقم (روپے)'],desc:['Description','تفصیل'],when:['Deducted','کٹوتی'],
+petrol:['Petrol','پیٹرول'],wash:['Car washing','کار واش'],park:['Parking','پارکنگ'],oil:['Oil change','آئل چینج'],maint:['Maintenance & repairs','مرمت'],tyres:['Tyres','ٹائر'],other:['Other','دیگر'],
+w_pre:['Before sharing (both)','تقسیم سے پہلے (مشترکہ)'],w_own:['Owner only, after sharing','صرف مالک، تقسیم کے بعد'],w_drv:['Driver only, after sharing','صرف ڈرائیور، تقسیم کے بعد'],
+reason:['Reason','وجہ'],cause:['Caused by','ذمہ دار'],c_drv:['Driver (100% driver)','ڈرائیور (100% ڈرائیور)'],c_shr:['Other (shared cost)','دیگر (مشترکہ خرچ)'],status:['Status','حالت'],paid:['Paid','ادا'],unpaid:['Unpaid','غیر ادا'],paidBy:['Paid by','ادا کرنے والا'],owner:['Owner','مالک'],driver:['Driver','ڈرائیور'],none:['Nobody yet','ابھی کوئی نہیں'],to:['Paid to','وصول کنندہ'],note:['Note','نوٹ'],
+save:['Save entry','محفوظ کریں'],upd:['Update entry','اپ ڈیٹ کریں'],cancel:['Cancel','منسوخ'],edit:['Edit','ایڈٹ'],del:['Delete','حذف'],sure:['Tap again to delete','حذف کے لیے دوبارہ دبائیں'],empty:['No entries yet. Add the first one above.','ابھی کوئی اندراج نہیں۔ اوپر پہلا اندراج کریں۔'],
+today:['Today’s net profit','آج کا خالص منافع'],loss:['Loss','نقصان'],tEarn:['Today’s earning','آج کی آمدنی'],tExp:['Today’s expenses','آج کے اخراجات'],oSh:['Owner share','مالک کا حصہ'],dSh:['Driver share','ڈرائیور کا حصہ'],mEarn:['Month earnings','ماہانہ آمدنی'],mExp:['Month expenses','ماہانہ اخراجات'],pend:['Pending payments','واجب الادا'],wBal:['Wallet balance','والٹ بیلنس'],last14:['Net profit, last 14 days','خالص منافع، پچھلے 14 دن'],
+owedO:['Owner is owed','مالک کو ملنا ہے'],owedD:['Driver is owed','ڈرائیور کو ملنا ہے'],unCh:['Unpaid challans','غیر ادا چالان'],
+open:['Opening wallet balance','ابتدائی والٹ بیلنس'],top:['Top-ups','ٹاپ اپ'],topAdd:['Add top-up','ٹاپ اپ شامل کریں'],wNote:['A top-up moves money into the wallet. It is not an expense. Only Yango commission is deducted.','ٹاپ اپ والٹ میں رقم منتقل کرتا ہے، یہ خرچ نہیں۔ صرف یانگو کمیشن کٹتا ہے۔'],topT:['Total top-ups','کل ٹاپ اپ'],cded:['Commission deducted','کمیشن کٹوتی'],setO:['Set','سیٹ'],
+pay:['Payments','ادائیگیاں'],payAdd:['Record payment','ادائیگی درج کریں'],recv:['Received so far','اب تک وصول'],pndg:['Still pending','باقی'],ent:['Entitlement','حق'],sNote:['Each payment is saved once and counted once. A negative pending amount means that person owes the pool.','ہر ادائیگی ایک بار درج اور ایک بار شمار ہوتی ہے۔ منفی باقی کا مطلب ہے اس شخص کو رقم دینی ہے۔'],
+from:['From','سے'],tt:['To','تک'],d_today:['Today','آج'],d_week:['Last 7 days','7 دن'],d_month:['This month','یہ مہینہ'],
+inI:['Total income','کل آمدنی'],lComm:['Less: Yango commission','منفی: یانگو کمیشن'],lPre:['Less: shared expenses','منفی: مشترکہ اخراجات'],net:['Net profit','خالص منافع'],shO:['Owner share','مالک کا حصہ'],lO:['Less: owner-only charges','منفی: صرف مالک کے اخراجات'],pR:['Add: challans the owner paid for the driver','جمع: مالک کے ادا کردہ چالان'],eO:['Owner earnings','مالک کی آمدنی'],shD:['Driver share','ڈرائیور کا حصہ'],lD:['Less: driver-only charges and challans','منفی: صرف ڈرائیور کے اخراجات و چالان'],eD:['Driver earnings','ڈرائیور کی آمدنی'],sPet:['Total petrol','کل پیٹرول'],sMn:['Total maintenance (oil, repairs, tyres)','کل مرمت (آئل، مرمت، ٹائر)'],sCh:['Total challans','کل چالان'],
+csv:['Excel data (copy and paste into a sheet)','ایکسل ڈیٹا (کاپی کرکے شیٹ میں پیسٹ کریں)'],copy:['Copy','کاپی'],pdfN:['For PDF: use Export → PDF on this page.','PDF کے لیے اس صفحے پر Export → PDF استعمال کریں۔'],day:['Daily breakdown','روزانہ تفصیل'],
+pct:['Owner share % (driver gets the rest)','مالک کا حصہ % (باقی ڈرائیور کا)'],lang:['Language','زبان'],bk:['Backup','بیک اپ'],bkN:['Copy this text and keep it safe.','یہ متن کاپی کرکے محفوظ رکھیں۔'],rs:['Restore','بحالی'],rsN:['Paste a backup here, then restore.','بیک اپ یہاں پیسٹ کریں، پھر بحال کریں۔'],hist:['Transaction history','لین دین کی تاریخ'],pin:['Change PIN','پن تبدیل کریں'],lockN:['Lock now','لاک کریں'],ok:['Done.','ہو گیا۔'],bad:['That did not work. Check the values.','کام نہیں ہوا۔ قدریں چیک کریں۔'],
+mk:['Create a PIN (4 to 8 digits)','پن بنائیں (4 سے 8 ہندسے)'],en:['Enter your PIN','اپنا پن لکھیں'],mkb:['Save PIN and open','پن محفوظ کریں'],unl:['Unlock','کھولیں'],wrong:['Wrong PIN.','غلط پن۔'],short:['Use 4 to 8 digits.','4 سے 8 ہندسے لکھیں۔'],
+formula:['How it is calculated','حساب کیسے ہوا']};
+const $=s=>document.querySelector(s),K='ycpm_v1',ALL=['0','9'];
+const def=()=>({s:{pct:50,pin:null,lang:'en'},inc:[],exp:[],chl:[],top:[],pay:[],log:[],open:0});
+let db,lang='en',tab='dash',edit=null,cf='',msg='',unlocked=false,rf='',rt='';
+try{db=Object.assign(def(),JSON.parse(localStorage.getItem(K)||'{}'));db.s=Object.assign(def().s,db.s)}catch(e){db=def()}
+lang=db.s.lang;
+const save=()=>{try{localStorage.setItem(K,JSON.stringify(db))}catch(e){}};
+const t=k=>{const v=D[k];return v?v[lang=='ur'?1:0]:k};
+const esc=s=>String(s==null?'':s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const N=v=>parseFloat(v)||0;
+const R=n=>(n<0?'-':'')+'Rs '+Math.abs(Math.round(n)).toLocaleString('en-US');
+const dd=n=>{const d=new Date();d.setDate(d.getDate()-n);return new Date(d-d.getTimezoneOffset()*6e4).toISOString().slice(0,10)};
+const iso=()=>dd(0);
+rf=iso().slice(0,8)+'01';rt=iso();
+const lg=(a,ty,d)=>{db.log.unshift({t:new Date().toLocaleString(),a,ty,d:JSON.stringify(d).slice(0,260)});db.log=db.log.slice(0,300)};
+const cls=n=>n<0?'neg':'pos';
+const sp=to=>db.pay.filter(p=>p.to==to).reduce((s,p)=>s+p.amt,0);
+
+function calc(f,to){
+ const r={earn:0,bonus:0,oth:0,comm:0,cash:0,onl:0,pre:0,own:0,drv:0,reimb:0,petrol:0,maint:0,chl:0,pend:0,xa:0,cs:0};
+ const w=x=>x.date>=f&&x.date<=to;
+ db.inc.filter(w).forEach(x=>{r.earn+=x.earn;r.bonus+=x.bonus;r.oth+=x.oth;r.comm+=x.comm;r.cash+=x.cash;r.onl+=x.onl});
+ db.exp.filter(w).forEach(x=>{r.xa+=x.amt;if(x.cat=='petrol')r.petrol+=x.amt;if(['oil','maint','tyres'].includes(x.cat))r.maint+=x.amt;r[{w_pre:'pre',w_own:'own',w_drv:'drv'}[x.when]]+=x.amt});
+ db.chl.filter(w).forEach(x=>{r.chl+=x.amt;
+  if(x.cause=='c_shr'){r.pre+=x.amt;r.cs+=x.amt}
+  else if(x.status=='paid'&&x.paidBy=='owner'){r.drv+=x.amt;r.reimb+=x.amt}
+  else if(x.status!='paid')r.pend+=x.amt});
+ r.i=r.earn+r.bonus+r.oth;r.net=r.i-r.comm-r.pre;
+ const p=db.s.pct/100;r.os=r.net*p;r.ds=r.net-r.os;r.oD=r.os-r.own+r.reimb;r.dD=r.ds-r.drv;r.ex=r.comm+r.xa+r.cs;
+ return r}
+const wb=()=>db.open+db.top.reduce((s,x)=>s+x.amt,0)-calc(...ALL).comm;
+const netH=n=>n<0?`<span class="neg">${t('loss')} ${R(-n)}</span>`:`<span class="pos">${R(n)}</span>`;
+
+const E={
+inc:{f:[['date','d'],['earn','n'],['cash','n'],['onl','n'],['comm','n'],['bonus','n'],['oth','n']],d:()=>({date:iso()}),ok:o=>o.earn+o.bonus+o.oth>0,
+ s:r=>`<b>${r.date}</b><br>${t('earn')} ${R(r.earn)}<br><span class="mut">${t('comm')} ${R(r.comm)}; ${t('bonus')} ${R(r.bonus)}; ${t('oth')} ${R(r.oth)}</span>`},
+exp:{f:[['date','d'],['cat','sel',['petrol','wash','park','oil','maint','tyres','other']],['amt','n'],['desc','t'],['when','sel',['w_pre','w_own','w_drv']]],d:()=>({date:iso(),cat:'petrol',when:'w_pre'}),ok:o=>o.amt>0,
+ s:r=>`<b>${r.date}</b> ${t(r.cat)} ${R(r.amt)}<br><span class="mut">${esc(r.desc)} ${t(r.when)}</span>`},
+chl:{f:[['date','d'],['amt','n'],['reason','t'],['cause','sel',['c_drv','c_shr']],['status','sel',['unpaid','paid']],['paidBy','sel',['none','driver','owner']]],d:()=>({date:iso(),cause:'c_drv',status:'unpaid',paidBy:'none'}),ok:o=>o.amt>0,
+ s:r=>`<b>${r.date}</b> ${R(r.amt)} ${esc(r.reason)}<br><span class="mut">${t(r.cause)}; ${t(r.status)}; ${t('paidBy')}: ${t(r.paidBy)}</span>`},
+top:{f:[['date','d'],['amt','n'],['paidBy','sel',['owner','driver']]],d:()=>({date:iso(),paidBy:'owner'}),ok:o=>o.amt>0,
+ s:r=>`<b>${r.date}</b> ${R(r.amt)}<br><span class="mut">${t('paidBy')}: ${t(r.paidBy)}</span>`},
+pay:{f:[['date','d'],['to','sel',['owner','driver']],['amt','n'],['note','t']],d:()=>({date:iso(),to:'owner'}),ok:o=>o.amt>0,
+ s:r=>`<b>${r.date}</b> ${t(r.to)} ${R(r.amt)}<br><span class="mut">${esc(r.note)}</span>`}};
+
+function entForm(ty){
+ const e=E[ty],ed=edit&&edit.ty==ty?db[ty].find(x=>x.id==edit.id):null,v=ed||e.d();
+ const fs=e.f.map(([k,tp,o])=>{const val=v[k];let inp;
+  if(tp=='sel')inp=`<select id="f_${k}"${k=='cat'?` onchange="document.getElementById('f_when').value=['oil','maint','tyres'].includes(this.value)?'w_own':'w_pre'"`:''}>`+o.map(x=>`<option value="${x}"${val==x?' selected':''}>${t(x)}</option>`).join('')+'</select>';
+  else inp=`<input id="f_${k}" type="${tp=='n'?'number':tp=='d'?'date':'text'}"${tp=='n'?' inputmode="decimal" min="0" step="any"':''} value="${esc(val)}">`;
+  return `<label>${t(k)}${inp}</label>`}).join('');
+ return `<div class="card">${fs}<button class="b" onclick="sv('${ty}')">${ed?t('upd'):t('save')}</button>${ed?`<button class="s" style="margin-top:8px" onclick="edit=null;render()">${t('cancel')}</button>`:''}</div>`}
+function entList(ty){
+ const rows=[...db[ty]].sort((a,b)=>b.date.localeCompare(a.date)).slice(0,60).map(r=>`<div class="row"><div>${E[ty].s(r)}</div><div class="ac"><button class="s" onclick="ed8('${ty}','${r.id}')">${t('edit')}</button><button class="s d" onclick="dl('${ty}','${r.id}')">${cf==ty+r.id?t('sure'):t('del')}</button></div></div>`).join('');
+ return `<div class="card">${rows||`<span class="mut">${t('empty')}</span>`}</div>`}
+function sv(ty){
+ const o={};E[ty].f.forEach(([k,tp])=>{const v=document.getElementById('f_'+k).value;o[k]=tp=='n'?N(v):v});
+ if(!o.date||!E[ty].ok(o)){msg=t('bad');return render()}
+ if(edit&&edit.ty==ty){const i=db[ty].findIndex(x=>x.id==edit.id);lg('edit',ty,{before:db[ty][i],after:o});db[ty][i]=Object.assign({id:edit.id},o);edit=null}
+ else{o.id=Date.now().toString(36)+Math.random().toString(36).slice(2,5);db[ty].push(o);lg('add',ty,o)}
+ save();msg=t('ok');render()}
+function ed8(ty,id){edit={ty,id};render();window.scrollTo(0,0)}
+function dl(ty,id){if(cf==ty+id){const i=db[ty].findIndex(x=>x.id==id);lg('delete',ty,db[ty][i]);db[ty].splice(i,1);cf='';save();msg=t('ok')}else cf=ty+id;render()}
+const vEnt=ty=>`<h2>${t(ty=='top'?'topAdd':ty=='pay'?'payAdd':ty)}</h2>`+entForm(ty)+entList(ty);
+
+function chart(){
+ const days=[];for(let i=13;i>=0;i--){const d=dd(i);days.push([d.slice(8),calc(d,d).net])}
+ const mx=Math.max(1,...days.map(x=>Math.abs(x[1])));let s='<svg viewBox="0 0 336 130" width="100%" role="img">';
+ days.forEach(([l,v],i)=>{const h=Math.abs(v)/mx*45,x=i*24+3;s+=`<rect x="${x}" y="${v>=0?55-h:55}" width="18" height="${Math.max(h,1)}" rx="2" fill="${v<0?'var(--neg)':'var(--pos)'}"/><text x="${x+9}" y="122" font-size="9" text-anchor="middle" fill="var(--mut)">${l}</text>`});
+ return s+'<line x1="0" x2="336" y1="55" y2="55" stroke="var(--line)"/></svg>'}
+function vDash(){
+ const d=iso(),m=d.slice(0,7),a=calc(d,d),b=calc(m+'-01',m+'-31'),A=calc(...ALL),pO=A.oD-sp('owner'),pD=A.dD-sp('driver'),p=db.s.pct;
+ const k=(l,v,c)=>`<div class="kpi"><small>${l}</small><b class="${c||''}">${v}</b></div>`;
+ return `<div class="hero"><small>${t('today')}</small><div class="big">${a.net<0?t('loss')+' '+R(-a.net):R(a.net)}</div>
+ <div class="bar"><i style="width:${p}%"></i><i style="width:${100-p}%"></i></div>
+ <div class="split"><span>${t('oSh')} (${p}%) ${R(a.os)}</span><span>${t('dSh')} (${100-p}%) ${R(a.ds)}</span></div></div>
+ <div class="grid">${k(t('tEarn'),R(a.i))}${k(t('tExp'),R(a.ex))}${k(t('mEarn'),R(b.i))}${k(t('mExp'),R(b.ex))}${k(t('wBal'),R(wb()),wb()<0?'neg':'')}${k(t('unCh'),R(A.pend),A.pend?'neg':'')}${k(t('owedO'),R(pO))}${k(t('owedD'),R(pD))}</div>
+ <h2>${t('last14')}</h2><div class="card">${chart()}</div>`}
+
+function vWal(){
+ const tp=db.top.reduce((s,x)=>s+x.amt,0),c=calc(...ALL).comm;
+ return `<h2>${t('wal')}</h2><div class="card"><p class="mut">${t('wNote')}</p>
+ <table><tr><td>${t('open')}</td><td>${R(db.open)}</td></tr><tr><td>${t('topT')}</td><td>+ ${R(tp)}</td></tr><tr><td>${t('cded')}</td><td>- ${R(c)}</td></tr><tr class="t"><td>${t('wBal')}</td><td class="${wb()<0?'neg':''}">${R(wb())}</td></tr></table>
+ <label style="margin-top:12px">${t('open')}<input id="op" type="number" inputmode="decimal" value="${db.open||''}"></label><button class="s" onclick="db.open=N($('#op').value);lg('edit','wallet',{open:db.open});save();msg=t('ok');render()">${t('setO')}</button></div>`+vEnt('top')}
+function vSet(){
+ const A=calc(...ALL),po=sp('owner'),pd=sp('driver');
+ const box=(l,e,r)=>`<div class="card"><b>${l}</b><table><tr><td>${t('ent')}</td><td>${R(e)}</td></tr><tr><td>${t('recv')}</td><td>- ${R(r)}</td></tr><tr class="t"><td>${t('pndg')}</td><td class="${cls(e-r)}">${R(e-r)}</td></tr></table></div>`;
+ return `<h2>${t('set')}</h2>${box(t('owner'),A.oD,po)}${box(t('driver'),A.dD,pd)}<p class="mut">${t('sNote')}</p>`+vEnt('pay')}
+function pr(k){rt=iso();rf=k=='t'?iso():k=='w'?dd(6):iso().slice(0,8)+'01';render()}
+function vRep(){
+ const a=calc(rf,rt),L=[[t('earn'),a.earn],[t('bonus'),a.bonus],[t('oth'),a.oth],[t('inI'),a.i,1],[t('lComm'),-a.comm],[t('lPre'),-a.pre],[t('net'),a.net,1,1],[t('shO')+' '+db.s.pct+'%',a.os],[t('lO'),-a.own],[t('pR'),a.reimb],[t('eO'),a.oD,1,1],[t('shD')+' '+(100-db.s.pct)+'%',a.ds],[t('lD'),-a.drv],[t('eD'),a.dD,1,1],[t('sPet'),a.petrol],[t('sMn'),a.maint],[t('comm'),a.comm],[t('sCh'),a.chl]];
+ const set=new Set();[...db.inc,...db.exp,...db.chl].forEach(x=>{if(x.date>=rf&&x.date<=rt)set.add(x.date)});
+ const days=[...set].sort(),csv=['Date,Income,Commission,Expenses,Net,Owner,Driver'].concat(days.map(d=>{const c=calc(d,d);return [d,c.i,c.comm,c.ex,c.net,c.oD,c.dD].join(',')}),['Total',a.i,a.comm,a.ex,a.net,a.oD,a.dD].join(',')).join('\n');
+ return `<h2>${t('rep')}</h2><div class="card"><div class="pre"><button class="s" onclick="pr('t')">${t('d_today')}</button><button class="s" onclick="pr('w')">${t('d_week')}</button><button class="s" onclick="pr('m')">${t('d_month')}</button></div>
+ <div class="grid"><label>${t('from')}<input type="date" value="${rf}" onchange="rf=this.value;render()"></label><label>${t('tt')}<input type="date" value="${rt}" onchange="rt=this.value;render()"></label></div>
+ <b>${t('formula')}</b><div class="sc"><table>${L.map(([l,v,b,n])=>`<tr class="${b?'t':''}"><td>${l}</td><td class="${n?cls(v):''}">${R(v)}${n&&v<0?' ('+t('loss')+')':''}</td></tr>`).join('')}</table></div></div>
+ <h2>${t('day')}</h2><div class="card sc"><table>${days.map(d=>{const c=calc(d,d);return `<tr><td>${d}</td><td>${R(c.i)}</td><td class="${cls(c.net)}">${R(c.net)}</td></tr>`}).join('')||`<tr><td class="mut">${t('empty')}</td></tr>`}</table></div>
+ <div class="card"><b>${t('csv')}</b><textarea id="cv" readonly>${esc(csv)}</textarea><button class="s" style="margin-top:8px" onclick="cp('cv')">${t('copy')}</button><p class="mut">${t('pdfN')}</p></div>`}
+function cp(id){const e=document.getElementById(id);e.select();try{navigator.clipboard.writeText(e.value)}catch(x){try{document.execCommand('copy')}catch(y){}}}
+
+function vCfg(){
+ const bk=JSON.stringify(Object.assign({},db,{s:Object.assign({},db.s,{pin:null})}));
+ return `<h2>${t('cfg')}</h2><div class="card"><label>${t('pct')}<input id="pc" type="number" min="0" max="100" value="${db.s.pct}"></label><button class="s" onclick="const v=N($('#pc').value);if(v>=0&&v<=100){lg('edit','settings',{pct:v});db.s.pct=v;save();msg=t('ok')}else msg=t('bad');render()">${t('save')}</button></div>
+ <div class="card"><b>${t('lang')}</b><div class="pre" style="margin-top:8px"><button class="s" onclick="sl('en')">English</button><button class="s" onclick="sl('ur')">اردو</button></div></div>
+ <div class="card"><label>${t('pin')}<input id="np" type="password" inputmode="numeric" maxlength="8"></label><button class="s" onclick="cpin()">${t('save')}</button> <button class="s" onclick="unlocked=false;render()">${t('lockN')}</button></div>
+ <div class="card"><b>${t('bk')}</b><p class="mut">${t('bkN')}</p><textarea id="bk" readonly>${esc(bk)}</textarea><button class="s" style="margin-top:8px" onclick="cp('bk')">${t('copy')}</button>
+ <p><b>${t('rs')}</b></p><p class="mut">${t('rsN')}</p><textarea id="rs"></textarea><button class="s" style="margin-top:8px" onclick="rst()">${t('rs')}</button></div>
+ <h2>${t('hist')}</h2><div class="card">${db.log.slice(0,50).map(x=>`<div class="row"><div><b>${x.a}</b> ${x.ty}<br><span class="mut">${x.t}</span></div></div>`).join('')||`<span class="mut">${t('empty')}</span>`}</div>`}
+function sl(l){lang=l;db.s.lang=l;save();render()}
+function rst(){try{const o=JSON.parse($('#rs').value);['inc','exp','chl','top','pay'].forEach(k=>{if(!Array.isArray(o[k]))throw 0});const pin=db.s.pin;db=Object.assign(def(),o);db.s=Object.assign(def().s,o.s,{pin});lg('restore','backup',{});save();msg=t('ok')}catch(e){msg=t('bad')}render()}
+async function hs(p){try{const b=await crypto.subtle.digest('SHA-256',new TextEncoder().encode('ycpm'+p));return[...new Uint8Array(b)].map(x=>x.toString(16).padStart(2,'0')).join('')}catch(e){return 'x'+p}}
+async function cpin(){const p=$('#np').value;if(!/^\d{4,8}$/.test(p)){msg=t('short');return render()}db.s.pin=await hs(p);save();msg=t('ok');render()}
+async function go(){const p=$('#pin').value;if(!/^\d{4,8}$/.test(p)){msg=t('short');return render()}
+ const h=await hs(p);if(!db.s.pin){db.s.pin=h;save();unlocked=true;msg=''}else if(db.s.pin==h){unlocked=true;msg=''}else msg=t('wrong');render()}
+function render(){
+ document.documentElement.dir=lang=='ur'?'rtl':'ltr';document.documentElement.lang=lang;
+ const m=msg;msg='';
+ if(!unlocked){$('#app').innerHTML=`<div class="lock"><h1>${t('app')}</h1><p>${db.s.pin?t('en'):t('mk')}</p><input id="pin" type="password" inputmode="numeric" maxlength="8" autocomplete="off"><button class="b" onclick="go()">${db.s.pin?t('unl'):t('mkb')}</button><p class="err">${m}</p><button class="s" onclick="sl(lang=='ur'?'en':'ur')">${lang=='ur'?'English':'اردو'}</button></div>`;return}
+ const v={dash:vDash,inc:()=>vEnt('inc'),exp:()=>vEnt('exp'),chl:()=>vEnt('chl'),wal:vWal,set:vSet,rep:vRep,cfg:vCfg}[tab]();
+ $('#app').innerHTML=`<header><h1>${t('app')}</h1><button class="s" onclick="sl(lang=='ur'?'en':'ur')">${lang=='ur'?'English':'اردو'}</button></header><main>${m?`<div class="toast">${m}</div>`:''}${v}</main><nav>${['dash','inc','exp','chl','wal','set','rep','cfg'].map(k=>`<button class="${tab==k?'on':''}" onclick="tab='${k}';edit=null;cf='';render();window.scrollTo(0,0)">${t(k)}</button>`).join('')}</nav>`}
+render();
+</script></body></html>
